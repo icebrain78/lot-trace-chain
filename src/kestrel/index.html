@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kestrel Powder Co. — Certificates of analysis</title>
+    <meta name="description" content="Kestrel Powder Co. (fictional): certificates of analysis per powder lot, with an agent that other sites can ask.">
+    <link rel="stylesheet" href="styles.css">
+    <style>:root { --brand: #7a3e0a; --brand-soft: #f6ece2; } #agent-app { --ns-primary: #7a3e0a; --ns-accent: #7a3e0a; }</style>
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site">
+      <span class="brand">Kestrel Powder Co.</span>
+      <span class="tag">KP-PE70 polyester outdoor powder · HAA cured · RAL 7035</span>
+      <span class="demo">Fictional company · Lot Trace Chain demo</span>
+    </header>
+    <main>
+      <h1>Certificates of analysis</h1>
+      <p class="lead">Every powder lot has a public certificate of analysis. Cure schedule: 10 min at 190 °C part metal temperature. Customers appear only as codes; names, prices and internal reasons are not published. Our agent answers other sites' questions about a powder lot, with only the fields below.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>Powder lot</th><th>Made</th><th>HAA curing agent (%)<br><span class="note">4.6–5.4</span></th><th>Gel time (s)<br><span class="note">120–180</span></th><th>D50 (µm)<br><span class="note">35–45</span></th><th>Gloss 60°<br><span class="note">25–35</span></th><th>Release</th><th>Result</th><th>Shipped</th><th>Customers / price</th></tr>
+          </thead>
+          <tbody id="powder-rows"><tr><td colspan="10">Loading certificates…</td></tr></tbody>
+        </table>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Kestrel Powder Co.</h2>
+        <p>Ask about a powder lot's certificate, release status and shipments.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site">Kestrel Powder Co. is a fictional company made for the Open Agentic Web Challenge demo "Lot Trace Chain". All data is invented.</footer>
+  </body>
+</html>

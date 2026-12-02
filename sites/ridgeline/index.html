@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ridgeline Enclosures — Lot Trace Chain</title>
+    <meta name="description" content="Lot Trace Chain: trace a field quality claim back through suppliers' agentic websites, lot by lot. Only lot ids leave the browser. Fictional demo.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      :root { --brand: #1f4e79; --brand-soft: #e6eef6; }
+      #agent-app { --ns-primary: #1f4e79; --ns-accent: #1f4e79; }
+      .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+      #claim dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; margin: 0; }
+      #claim dt { font-weight: 600; color: var(--muted); }
+      #claim dd { margin: 0; }
+      #claim h3, #report h3 { font-size: 1rem; margin: 14px 0 4px; }
+      #claim ul { margin: 0; padding-left: 18px; font-size: .9rem; }
+      .how ol { margin: 0; padding-left: 18px; }
+      .graph-card { padding: 8px; }
+      #trace-graph { width: 100%; height: auto; display: block; }
+      #trace-graph .col-title { font: 600 13px system-ui, sans-serif; fill: var(--muted); }
+      #trace-graph .edge { fill: none; stroke: #9aa5b1; stroke-width: 2; }
+      #trace-graph .edge.skip { stroke: #6b7280; stroke-dasharray: 2 3; }
+      #trace-graph .edge.forward { stroke: var(--suspect); stroke-dasharray: 6 4; }
+      #trace-graph .node rect { fill: #fff; stroke: #9aa5b1; stroke-width: 2; }
+      #trace-graph .node.ok rect { stroke: var(--ok); }
+      #trace-graph .node.excluded rect { stroke: var(--excluded); fill: #f3f4f6; }
+      #trace-graph .node.suspect rect { stroke: var(--suspect); fill: #fdecea; }
+      #trace-graph .node.contained rect { stroke: var(--suspect); fill: #fff4e5; stroke-dasharray: 5 3; }
+      #trace-graph .node.withheld rect, #trace-graph .node.no_answer rect { stroke: var(--withheld); fill: #fff8e6; }
+      #trace-graph .node .lot { font: 700 13px ui-monospace, monospace; fill: var(--ink); }
+      #trace-graph .node .who { font: 11px system-ui, sans-serif; fill: var(--muted); }
+      #trace-graph .node { animation: pop .45s ease-out; }
+      @keyframes pop { from { opacity: 0; transform-box: fill-box; } to { opacity: 1; } }
+      #steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+      #steps li { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+      #steps p { margin: 4px 0 0; font-size: .9rem; }
+      #ledger { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: .88rem; }
+      #ledger code { display: block; background: #f3f5f8; padding: 4px 8px; border-radius: 6px; margin-top: 2px; white-space: pre-wrap; }
+      .legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: .8rem; margin: 6px 0 0; }
+      @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    </style>
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site">
+      <span class="brand">Ridgeline Enclosures</span>
+      <span class="tag">Quality · Lot Trace Chain</span>
+      <span class="demo">Fictional company · Open Agentic Web demo</span>
+    </header>
+    <main>
+      <h1>Trace a field claim across companies, lot by lot</h1>
+      <p class="lead">Our suppliers each run their own agentic website. Our trace agent asks each one about one lot, after you approve the card. Their agents answer from their own records and keep their customers and prices to themselves. We send lot ids only.</p>
+
+      <div class="hero">
+        <section class="card" id="claim" aria-labelledby="claim-heading">
+          <h2 id="claim-heading" style="margin-top:0">Open claim</h2>
+        </section>
+        <section class="card how" aria-labelledby="how-heading">
+          <h2 id="how-heading" style="margin-top:0">How the trace works</h2>
+          <ol>
+            <li><a href="https://brightcoat-finishing.pages.dev/" target="_blank" rel="noopener">Brightcoat Finishing</a> (coater): coat lot record and the powder lot used.</li>
+            <li><a href="https://kestrel-powder.pages.dev/" target="_blank" rel="noopener">Kestrel Powder Co.</a> (powder maker): certificate of analysis for that powder lot.</li>
+            <li><a href="https://northbar-steel.pages.dev/" target="_blank" rel="noopener">Northbar Steel</a> (coil mill): mill certificate for our coil.</li>
+            <li>Forward trace: every lot that used the suspect material goes on hold, and the 8D is drafted.</li>
+          </ol>
+          <p class="note">Each supplier's agent network runs here in your browser, on your own AI key. Suppliers never see your key or this chat, only the request on the card.</p>
+        </section>
+      </div>
+
+      <h2>Trace graph</h2>
+      <div class="card graph-card">
+        <svg id="trace-graph" role="img" aria-label="Trace graph from raw material lots to the field claim" viewBox="0 0 960 240"></svg>
+        <div class="legend">
+          <span class="pill suspect">suspect</span><span class="pill ok">ok</span><span class="pill excluded">excluded</span><span class="pill withheld">withheld / other customer</span><span class="note">Dashed red: forward trace (containment). Dotted grey: steel coil to our lot.</span>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <section aria-labelledby="steps-heading">
+          <h2 id="steps-heading">Supplier answers</h2>
+          <ul id="steps"></ul>
+        </section>
+        <section aria-labelledby="ledger-heading">
+          <h2 id="ledger-heading">Sent to partners</h2>
+          <p class="note">Exactly what this page asked each supplier's agent, from the consent card.</p>
+          <ul id="ledger"></ul>
+        </section>
+      </div>
+
+      <h2>Containment</h2>
+      <div class="card" id="containment"></div>
+
+      <h2>8D draft</h2>
+      <div class="card" id="report"></div>
+      <p><button class="btn secondary" id="reset-trace" type="button">Reset the trace board</button></p>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the trace lead</h2>
+        <p>Try: "Trace claim CL-2412-07 back through our suppliers and record each answer on the trace board." Then: "Contain every lot that used the suspect powder lot and draft the 8D."</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Each supplier site is contacted only after you allow it on a card.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <h2>Our production lots <span class="note">(internal)</span></h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Lot</th><th>Model</th><th>Made</th><th>Steel coil</th><th>Coat lot</th><th>Qty</th><th>Shipped</th><th>In stock</th></tr></thead>
+          <tbody id="lot-rows"></tbody>
+        </table>
+      </div>
+    </main>
+    <footer class="site">Ridgeline Enclosures, Brightcoat Finishing, Kestrel Powder Co. and Northbar Steel are fictional companies made for the Open Agentic Web Challenge demo "Lot Trace Chain". All data is invented.</footer>
+  </body>
+</html>

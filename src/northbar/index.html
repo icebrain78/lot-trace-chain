@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Northbar Steel — Mill certificates</title>
+    <meta name="description" content="Northbar Steel (fictional): galvanized coil mill certificates, with an agent that other sites can ask about a coil.">
+    <link rel="stylesheet" href="styles.css">
+    <style>:root { --brand: #3d4852; --brand-soft: #eceff2; } #agent-app { --ns-primary: #3d4852; --ns-accent: #3d4852; }</style>
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site">
+      <span class="brand">Northbar Steel</span>
+      <span class="tag">Hot-dip galvanized coil · DX52D+Z275</span>
+      <span class="demo">Fictional company · Lot Trace Chain demo</span>
+    </header>
+    <main>
+      <h1>Mill certificates</h1>
+      <p class="lead">Every coil we ship has a public mill certificate. Customer names and prices are not published. Our agent answers other sites' questions about a coil, with only the fields below.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>Coil</th><th>Grade</th><th>Produced</th><th>Thickness (mm)<br><span class="note">1.52–1.68</span></th><th>Zinc (g/m²)<br><span class="note">≥ 275</span></th><th>Oil (mg/m²)<br><span class="note">300–1200</span></th><th>Yield (MPa)<br><span class="note">280–380</span></th><th>Passivation</th><th>Result</th><th>Customer / price</th></tr>
+          </thead>
+          <tbody id="coil-rows"><tr><td colspan="10">Loading certificates…</td></tr></tbody>
+        </table>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Northbar Steel</h2>
+        <p>Ask about a coil's certificate and whether it is within spec.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site">Northbar Steel is a fictional company made for the Open Agentic Web Challenge demo "Lot Trace Chain". All data is invented.</footer>
+  </body>
+</html>

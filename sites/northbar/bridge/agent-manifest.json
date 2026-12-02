@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "northbar_coils"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

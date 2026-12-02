@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Brightcoat Finishing — Coat lot records</title>
+    <meta name="description" content="Brightcoat Finishing (fictional): powder-coating process records per coat lot, with an agent that other sites can ask.">
+    <link rel="stylesheet" href="styles.css">
+    <style>:root { --brand: #0f6b5c; --brand-soft: #e3f2ef; } #agent-app { --ns-primary: #0f6b5c; --ns-accent: #0f6b5c; }</style>
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site">
+      <span class="brand">Brightcoat Finishing</span>
+      <span class="tag">Contract powder coating · zinc phosphate pretreatment</span>
+      <span class="demo">Fictional company · Lot Trace Chain demo</span>
+    </header>
+    <main>
+      <h1>Coat lot process records</h1>
+      <p class="lead">Every coat lot has a public process record: the powder lot we used, pretreatment, cure and film thickness. Customer names and prices are not published. Our agent answers other sites' questions about a lot, with only the fields below.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>Coat lot</th><th>Coated</th><th>Line</th><th>Powder lot</th><th>Rinse (µS/cm)<br><span class="note">≤ 50</span></th><th>Metal temp (°C)<br><span class="note">185–200</span></th><th>Time (min)<br><span class="note">10–15</span></th><th>Film avg (µm)<br><span class="note">60–100</span></th><th>Adhesion class<br><span class="note">≤ 1</span></th><th>Result</th><th>Customer / price</th></tr>
+          </thead>
+          <tbody id="coat-rows"><tr><td colspan="11">Loading records…</td></tr></tbody>
+        </table>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Brightcoat Finishing</h2>
+        <p>Ask about a coat lot's process record, or which lots used a powder lot.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site">Brightcoat Finishing is a fictional company made for the Open Agentic Web Challenge demo "Lot Trace Chain". All data is invented.</footer>
+  </body>
+</html>

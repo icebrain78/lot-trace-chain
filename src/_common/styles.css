@@ -1,0 +1,55 @@
+/* Shared look for the four Lot Trace Chain demo sites. Each page sets --brand. */
+:root {
+  --brand: #1f4e79;
+  --brand-soft: #e8eef5;
+  --ink: #1d232a;
+  --muted: #5b6672;
+  --line: #d6dce3;
+  --bg: #f7f8fa;
+  --card: #ffffff;
+  --ok: #1e7b45;
+  --suspect: #b3261e;
+  --excluded: #6b7280;
+  --withheld: #8a5a00;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; background: var(--bg); }
+a { color: var(--brand); }
+header.site {
+  background: var(--brand);
+  color: #fff;
+  padding: 18px 24px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+header.site .brand { font-weight: 800; font-size: 1.35rem; letter-spacing: .2px; }
+header.site .tag { opacity: .85; font-size: .95rem; }
+header.site .demo { margin-left: auto; font-size: .8rem; background: rgba(255,255,255,.16); padding: 3px 10px; border-radius: 999px; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 6px; }
+h2 { font-size: 1.2rem; margin: 32px 0 10px; }
+p.lead { color: var(--muted); margin-top: 0; max-width: 760px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+table.data { width: 100%; border-collapse: collapse; font-size: .9rem; background: var(--card); }
+table.data th, table.data td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+table.data th { background: var(--brand-soft); font-weight: 600; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.pill { display: inline-block; font-size: .78rem; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.ok { color: var(--ok); }
+.pill.suspect { color: var(--suspect); }
+.pill.excluded { color: var(--excluded); }
+.pill.withheld { color: var(--withheld); }
+.out-of-spec { color: var(--suspect); font-weight: 700; }
+.private { color: var(--withheld); font-style: italic; }
+.note { font-size: .85rem; color: var(--muted); }
+footer.site { border-top: 1px solid var(--line); padding: 18px 24px; font-size: .85rem; color: var(--muted); text-align: center; }
+button { font: inherit; }
+.btn { background: var(--brand); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.btn.secondary { background: #fff; color: var(--brand); border: 1px solid var(--brand); }
+@media (max-width: 640px) { header.site .demo { margin-left: 0; } }

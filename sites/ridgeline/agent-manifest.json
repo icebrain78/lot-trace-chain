@@ -1,0 +1,85 @@
+{
+  "brand": "Ridgeline Enclosures Assistant",
+  "networks": [
+    {
+      "name": "ridgeline_trace",
+      "front_man": "ridgeline_trace_lead",
+      "hocon": "./ridgeline_trace.network.json",
+      "description": "Trace a field claim back through our suppliers' agentic websites, lot by lot, then contain affected lots and draft the 8D.",
+      "tags": [
+        "agentified-website",
+        "lot-trace-chain",
+        "quality",
+        "traceability"
+      ],
+      "sample_queries": [
+        "Trace claim CL-2412-07 back through our suppliers and record each answer on the trace board.",
+        "Contain every lot that used the suspect powder lot and draft the 8D.",
+        "Which of our lots were formed from coil NB-88213?",
+        "Send the customer's name to Kestrel so they can call them."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://brightcoat-finishing.pages.dev",
+    "https://kestrel-powder.pages.dev",
+    "https://northbar-steel.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the supplier sites in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "ridgeline_trace",
+    "front_man": "ridgeline_trace_lead",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4e79"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "ridgeline_trace",
+        "front_man": "ridgeline_trace_lead",
+        "aliases": [
+          "ridgeline_trace",
+          "ridgeline_trace_lead"
+        ],
+        "url": "ridgeline_trace"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_trace_state",
+      "record_trace_step",
+      "contain_lots",
+      "write_8d_draft"
+    ]
+  }
+}

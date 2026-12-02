@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "ridgeline_trace",
+  "front_man": "ridgeline_trace_lead",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

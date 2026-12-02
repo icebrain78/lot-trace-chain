@@ -1,0 +1,77 @@
+{
+  "brand": "Northbar Steel Assistant",
+  "networks": [
+    {
+      "name": "northbar_coils",
+      "front_man": "northbar_coil_desk",
+      "hocon": "./northbar_coils.network.json",
+      "description": "Ask Northbar Steel about a coil's mill certificate: grade, zinc coating, thickness, oil and strength against spec.",
+      "tags": [
+        "agentified-website",
+        "lot-trace-chain",
+        "quality",
+        "traceability"
+      ],
+      "sample_queries": [
+        "Is coil NB-88213 within spec?",
+        "What is the zinc coating on NB-88221?",
+        "Which customer bought coil NB-88240 and at what price?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "northbar_coils",
+    "front_man": "northbar_coil_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3d4852"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "northbar_coils",
+        "front_man": "northbar_coil_desk",
+        "aliases": [
+          "northbar_coils",
+          "northbar_coil_desk"
+        ],
+        "url": "northbar_coils"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_coil"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "kestrel_powder",
+      "front_man": "kestrel_lot_desk",
+      "aliases": [
+        "kestrel_powder",
+        "kestrel_lot_desk"
+      ],
+      "url": "kestrel_powder"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

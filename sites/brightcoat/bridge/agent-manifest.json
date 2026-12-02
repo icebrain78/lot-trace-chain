@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "brightcoat_lots"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

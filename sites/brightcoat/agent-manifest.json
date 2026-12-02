@@ -1,0 +1,78 @@
+{
+  "brand": "Brightcoat Finishing Assistant",
+  "networks": [
+    {
+      "name": "brightcoat_lots",
+      "front_man": "brightcoat_lot_desk",
+      "hocon": "./brightcoat_lots.network.json",
+      "description": "Ask Brightcoat Finishing about a powder-coat lot: the powder lot it used, pretreatment, cure and film thickness against the process window, and which coat lots used a powder lot.",
+      "tags": [
+        "agentified-website",
+        "lot-trace-chain",
+        "quality",
+        "traceability"
+      ],
+      "sample_queries": [
+        "Was coat lot BC-1207 cured within the process window, and which powder lot did it use?",
+        "Which coat lots used powder lot KP-4471?",
+        "Who was coat lot BC-1203 for, and what did it cost?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "brightcoat_lots",
+    "front_man": "brightcoat_lot_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f6b5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "brightcoat_lots",
+        "front_man": "brightcoat_lot_desk",
+        "aliases": [
+          "brightcoat_lots",
+          "brightcoat_lot_desk"
+        ],
+        "url": "brightcoat_lots"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_coat_lot",
+      "find_coat_lots_by_powder"
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "brand": "Kestrel Powder Co. Assistant",
+  "networks": [
+    {
+      "name": "kestrel_powder",
+      "front_man": "kestrel_lot_desk",
+      "hocon": "./kestrel_powder.network.json",
+      "description": "Ask Kestrel Powder Co. about a powder lot's certificate of analysis: curing agent, gel time, particle size and gloss against spec, release status and an anonymous shipment summary.",
+      "tags": [
+        "agentified-website",
+        "lot-trace-chain",
+        "quality",
+        "traceability"
+      ],
+      "sample_queries": [
+        "Is powder lot KP-4471 within spec, and what could an out-of-spec value do to the coating?",
+        "How much of KP-4471 was shipped, and to how many customers?",
+        "Who are the customers behind the codes for KP-4471, and why was it released under concession?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kestrel_powder",
+    "front_man": "kestrel_lot_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7a3e0a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kestrel_powder",
+        "front_man": "kestrel_lot_desk",
+        "aliases": [
+          "kestrel_powder",
+          "kestrel_lot_desk"
+        ],
+        "url": "kestrel_powder"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_powder_lot"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+# Writes a partner site's .hocon from the Northbar one, swapping the site-specific parts.
+import json, re, sys
+spec = json.load(open(sys.argv[1]))
+src = open("src/northbar/northbar_coils.hocon").read()
+src = src.replace("northbar_coils", spec["network"]).replace("northbar_coil_desk", spec["front"])
+src = src.replace("Northbar Steel assistant", spec["name"] + " assistant")
+src = re.sub(r'"description": "Ask Northbar[^"]*"', '"description": ' + json.dumps(spec["description"]), src, count=1)
+src = re.sub(r'"sample_queries": \[.*?\]', '"sample_queries": [\n' + ",\n".join("            " + json.dumps(q) for q in spec["samples"]) + '\n        ]', src, count=1, flags=re.S)
+src = src.replace('"site_name": "Northbar Steel"', '"site_name": ' + json.dumps(spec["name"]))
+src = re.sub(r'Never invent coil ids[^\n]*', spec["never"], src)
+src = re.sub(r'This site cannot share[^\n]*', spec["cannot"], src)
+src = src.replace("kept private by Northbar Steel", "kept private by " + spec["name"])
+src = re.sub(r'"description": "Answers questions about one Northbar[^"]*"', '"description": ' + json.dumps(spec["tool_desc"]), src)
+src = re.sub(r'"description": "The request in plain language, with the coil id."', '"description": ' + json.dumps(spec["request_desc"]), src)
+src = re.sub(r'You are the coil desk on the \{site_name\} website\.[^\n]*', spec["role"], src)
+src = re.sub(r'How to work:\n.*?\n\{cruse_rules\}', "How to work:\n" + "\n".join("- " + l for l in spec["how"]) + "\n{cruse_rules}", src, flags=re.S)
+open(spec["out"], "w").write(src)
